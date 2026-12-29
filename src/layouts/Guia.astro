@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+interface Props { title: string; description: string; ruta: string }
+const { title, description, ruta } = Astro.props;
+---
+<Layout title={title} description={description} ruta={ruta} image="/predial-og.jpg">
+  <header class="bg-signal-yellow border-b-4 border-black">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="font-mono font-bold text-lg">PROPIEDADES PREMIER</a>
+      <nav aria-label="Principal" class="flex gap-5 font-mono text-sm">
+        <a href="/predial/" class="py-2 underline">Predial</a>
+        <a href="/luz/" class="py-2 underline">Luz</a>
+        <a href="/signin" class="py-2 underline">Entrar</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-6 py-10 md:py-14"><slot /></main>
+  <footer class="bg-concrete-900 text-white border-t-4 border-signal-yellow">
+    <p class="max-w-5xl mx-auto px-6 py-8 text-sm leading-relaxed">
+      Guía informativa independiente. No somos una autoridad ni cobramos impuestos. Confirma montos, fechas y requisitos en el portal oficial antes de pagar.
+    </p>
+  </footer>
+</Layout>

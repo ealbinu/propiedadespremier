@@ -1,0 +1,54 @@
+---
+import Guia from '../../layouts/Guia.astro';
+import { guias, VERIFICADO, fechaLarga, enlaceGoogle, type Guia as Datos } from '../../data/predial';
+export const prerender = true;
+export const getStaticPaths = () => guias.map((g) => ({ params: { ciudad: g.slug }, props: { g } }));
+const { g } = Astro.props as { g: Datos };
+---
+<Guia title={`Predial ${g.ciudad} 2027: descuentos y cómo pagar`} description={g.resumen} ruta={`/predial/${g.slug}/`}>
+  <nav aria-label="Ruta" class="text-sm mb-6"><a href="/predial/" class="underline">Predial por ciudad</a> / {g.ciudad}</nav>
+  <h1 class="font-mono font-bold text-4xl md:text-5xl leading-tight mb-5">Predial {g.ciudad} 2027</h1>
+  <p class="text-xl max-w-3xl mb-6">{g.resumen}</p>
+  <div class="flex flex-wrap gap-3 mb-3">
+    <a href={g.portal} rel="noopener" class="bg-black text-white border-2 border-black px-6 py-3 font-mono font-bold hover:bg-concrete-800">Ir al portal oficial</a>
+    <a href={`/predial/${g.slug}.ics`} download class="bg-signal-yellow border-2 border-black px-6 py-3 font-mono font-bold hover:bg-white">Agregar recordatorio</a>
+  </div>
+  <p class="text-sm mb-12">Revisado el {fechaLarga(VERIFICADO)}. Portal: {g.portalNombre}.</p>
+
+  <h2 class="font-mono font-bold text-2xl mb-4">Descuentos</h2>
+  <div class="overflow-x-auto mb-4">
+    <table class="w-full bg-white border-4 border-black text-left">
+      <thead class="bg-black text-white"><tr><th scope="col" class="p-3">Cuándo</th><th scope="col" class="p-3">Descuento</th><th scope="col" class="p-3">Condición</th></tr></thead>
+      <tbody>
+        {g.descuentos.map((d) => (
+          <tr class="border-t-2 border-black align-top">
+            <td class="p-3">{d.periodo}</td>
+            <td class={d.confirmado ? 'p-3 font-bold text-lg' : 'p-3 font-bold bg-signal-yellow'}>{d.beneficio}</td>
+            <td class="p-3">{d.condicion}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul class="space-y-2 max-w-3xl mb-12">{g.notas.map((n) => <li>{n}</li>)}</ul>
+
+  <h2 class="font-mono font-bold text-2xl mb-4">Qué necesitas</h2>
+  <p class="max-w-3xl mb-12"><strong>{g.clave}.</strong> {g.dondeClave}</p>
+
+  <h2 class="font-mono font-bold text-2xl mb-4">Cómo pagar</h2>
+  <ol class="list-decimal pl-6 space-y-3 max-w-3xl mb-12">{g.pasos.map((p) => <li class="pl-2">{p}</li>)}</ol>
+
+  <h2 id="recordatorio" class="font-mono font-bold text-2xl mb-4">Recordatorios</h2>
+  <p class="max-w-3xl mb-4">El archivo funciona con Apple Calendar, Outlook y otros calendarios. No pedimos tu correo. Si las fechas cambian, el archivo que ya guardaste no se actualiza.</p>
+  <ul class="border-t-2 border-black mb-12">
+    {g.avisos.map((a) => (
+      <li class="border-b-2 border-black py-4 md:flex justify-between gap-6">
+        <span><strong>{fechaLarga(a.fecha)}.</strong> {a.texto}.</span>
+        <a href={enlaceGoogle(g, a)} rel="noopener" class="inline-block underline font-bold whitespace-nowrap mt-2 md:mt-0">Google Calendar</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="font-mono font-bold text-2xl mb-4">Fuentes oficiales</h2>
+  <ul class="space-y-2 break-words">{g.fuentes.map((f) => <li><a href={f.url} rel="noopener" class="underline">{f.nombre}</a></li>)}</ul>
+</Guia>

@@ -1,0 +1,27 @@
+---
+import Guia from '../layouts/Guia.astro';
+import { VERIFICADO, fechaLarga } from '../data/predial';
+export const prerender = true;
+const pasos = [
+  'Crea tu usuario y contraseña en el portal de CFE.',
+  'Entra a "Mis recibos registrados" y elige la opción "nuevo" para agregar tu servicio.',
+  'Elige "Consulta tu recibo" y después el pago en línea.',
+  'Revisa el total y la fecha límite de tu recibo antes de pagar.',
+  'Guarda el comprobante. CFE indica que el pago debe quedar registrado en 48 horas como máximo.',
+];
+---
+<Guia title="Cómo consultar y pagar tu recibo de luz CFE en línea" description="Pasos para registrar tu servicio, consultar el recibo de luz y pagarlo en línea con CFE, con enlaces oficiales." ruta="/luz/">
+  <h1 class="font-mono font-bold text-4xl md:text-5xl leading-tight mb-5">Paga tu recibo de luz en línea</h1>
+  <p class="text-xl max-w-3xl mb-6">El trámite de CFE es el mismo en todo el país.</p>
+  <a href="https://app.cfe.mx/Aplicaciones/CCFE/MiEspacio/login.aspx" rel="noopener" class="inline-block bg-black text-white px-6 py-3 font-mono font-bold hover:bg-concrete-800">Ir al portal de CFE</a>
+  <p class="text-sm mt-3 mb-12">Revisado el {fechaLarga(VERIFICADO)}.</p>
+  <h2 class="font-mono font-bold text-2xl mb-4">Cómo pagar</h2>
+  <ol class="list-decimal pl-6 space-y-3 max-w-3xl mb-12">{pasos.map((p) => <li class="pl-2">{p}</li>)}</ol>
+  <h2 class="font-mono font-bold text-2xl mb-4">Evita fraudes</h2>
+  <p class="max-w-3xl mb-12">CFE advierte que nunca envía correos con ligas para pagar. Si tienes dudas, llama al 071.</p>
+  <h2 class="font-mono font-bold text-2xl mb-4">Fuentes oficiales</h2>
+  <ul class="space-y-2">
+    <li><a href="https://www.cfe.gob.mx/vun/Paginas/PagoReciboEnLinea.aspx" rel="noopener" class="underline">CFE: pago del recibo de luz en línea</a></li>
+    <li><a href="https://www.cfe.gob.mx/hogar/infcliente/Documents/mediosdepago.pdf" rel="noopener" class="underline">CFE: medios de pago</a></li>
+  </ul>
+</Guia>
