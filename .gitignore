@@ -23,3 +23,13 @@ yarn-error.log*
 
 # system files
 .DS_Store
+
+# Configuración local y copias de seguridad
+.claude/settings.local.json
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+pb_data/
+*.sqlite*
+*.bind
