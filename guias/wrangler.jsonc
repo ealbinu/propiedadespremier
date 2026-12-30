@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "propiedadespremier-guias",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "propiedadespremier.com/predial/*", "zone_name": "propiedadespremier.com" },
+    { "pattern": "propiedadespremier.com/luz/*", "zone_name": "propiedadespremier.com" }
+  ],
+  "assets": {
+    "directory": "../dist/guias",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

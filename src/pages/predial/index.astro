@@ -5,8 +5,7 @@ export const prerender = true;
 ---
 <Guia title="Predial 2027 por ciudad: descuentos y cómo pagar" description="Cómo pagar el predial 2027 en CDMX, Guadalajara, Zapopan, Monterrey y Querétaro: descuentos, fechas, portal oficial y recordatorio." ruta="/predial/">
   <h1 class="font-mono font-bold text-4xl md:text-5xl leading-tight mb-5">Que no se te pase el predial 2027</h1>
-  <p class="text-lg max-w-2xl mb-8">Elige tu ciudad. Verás qué clave necesitas, dónde pagar y qué descuentos están confirmados.</p>
-  <img src="/predial-og.jpg" width="1200" height="630" alt="" class="w-full h-auto border-4 border-black mb-10" />
+  <p class="text-lg max-w-2xl mb-8">Elige tu ciudad para consultar el portal oficial, revisar descuentos y guardar recordatorios en tu calendario sin registrarte.</p>
   <ul class="border-t-4 border-black">
     {guias.map((g) => (
       <li class="border-b-2 border-black">
@@ -17,5 +16,6 @@ export const prerender = true;
       </li>
     ))}
   </ul>
+  <img src="/predial-og.jpg" width="1200" height="630" alt="" loading="lazy" class="w-full h-auto border-4 border-black mt-8" />
   <p class="mt-8 text-sm">Información revisada el {fechaLarga(VERIFICADO)}. ¿Buscas el recibo de luz? <a href="/luz/" class="underline font-bold">Lee la guía de CFE</a>.</p>
 </Guia>

@@ -11,25 +11,22 @@ const { g } = Astro.props as { g: Datos };
   <p class="text-xl max-w-3xl mb-6">{g.resumen}</p>
   <div class="flex flex-wrap gap-3 mb-3">
     <a href={g.portal} rel="noopener" class="bg-black text-white border-2 border-black px-6 py-3 font-mono font-bold hover:bg-concrete-800">Ir al portal oficial</a>
-    <a href={`/predial/${g.slug}.ics`} download class="bg-signal-yellow border-2 border-black px-6 py-3 font-mono font-bold hover:bg-white">Agregar recordatorio</a>
+    <a href={`/predial/${g.slug}.ics`} download class="bg-signal-yellow border-2 border-black px-6 py-3 font-mono font-bold hover:bg-white">Guardar fechas (.ics)</a>
   </div>
   <p class="text-sm mb-12">Revisado el {fechaLarga(VERIFICADO)}. Portal: {g.portalNombre}.</p>
 
   <h2 class="font-mono font-bold text-2xl mb-4">Descuentos</h2>
-  <div class="overflow-x-auto mb-4">
-    <table class="w-full bg-white border-4 border-black text-left">
-      <thead class="bg-black text-white"><tr><th scope="col" class="p-3">Cuándo</th><th scope="col" class="p-3">Descuento</th><th scope="col" class="p-3">Condición</th></tr></thead>
-      <tbody>
-        {g.descuentos.map((d) => (
-          <tr class="border-t-2 border-black align-top">
-            <td class="p-3">{d.periodo}</td>
-            <td class={d.confirmado ? 'p-3 font-bold text-lg' : 'p-3 font-bold bg-signal-yellow'}>{d.beneficio}</td>
-            <td class="p-3">{d.condicion}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <dl class="border-4 border-black bg-white mb-4 divide-y-2 divide-black">
+    {g.descuentos.map((d) => (
+      <div class="md:grid md:grid-cols-3">
+        <dt class="p-3 font-bold">{d.periodo}</dt>
+        <dd class="md:col-span-2 md:grid md:grid-cols-2">
+          <span class:list={['block p-3 font-bold text-lg', !d.confirmado && 'bg-signal-yellow']}>{d.beneficio}</span>
+          <span class="block p-3">{d.condicion}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
   <ul class="space-y-2 max-w-3xl mb-12">{g.notas.map((n) => <li>{n}</li>)}</ul>
 
   <h2 class="font-mono font-bold text-2xl mb-4">Qué necesitas</h2>
@@ -39,7 +36,7 @@ const { g } = Astro.props as { g: Datos };
   <ol class="list-decimal pl-6 space-y-3 max-w-3xl mb-12">{g.pasos.map((p) => <li class="pl-2">{p}</li>)}</ol>
 
   <h2 id="recordatorio" class="font-mono font-bold text-2xl mb-4">Recordatorios</h2>
-  <p class="max-w-3xl mb-4">El archivo funciona con Apple Calendar, Outlook y otros calendarios. No pedimos tu correo. Si las fechas cambian, el archivo que ya guardaste no se actualiza.</p>
+  <p class="max-w-3xl mb-4">Son fechas sugeridas para revisar el predial, no vencimientos. Importa el archivo .ics en tu calendario o guarda cada fecha con Google Calendar. Comprueba que las notificaciones estén activas. No pedimos tu correo ni actualizamos eventos ya guardados.</p>
   <ul class="border-t-2 border-black mb-12">
     {g.avisos.map((a) => (
       <li class="border-b-2 border-black py-4 md:flex justify-between gap-6">
